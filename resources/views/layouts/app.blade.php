@@ -47,18 +47,41 @@
         </div>
 
         <div class="flex-1 max-w-2xl mx-8">
-            <form action="{{ route('items.search') }}" method="GET" class="relative flex items-center">
-                <input type="text" name="search" placeholder="Cari barang yang kamu perlukan"
-                       value="{{ request('search') }}"
-                       class="w-full pl-6 pr-14 py-3 rounded-xl text-gray-800 text-sm outline-none placeholder:text-gray-400 font-medium shadow-inner">
-                <button type="submit" class="absolute right-2 bg-[#0D1B5E] p-2 rounded-lg text-white hover:bg-blue-900 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                </button>
-            </form>
+    <form action="{{ route('items.search') }}" method="GET" class="relative flex items-center gap-2">
+        
+        {{-- Dropdown Filter Lokasi --}}
+        <div class="relative">
+            <select name="wilayah" onchange="this.form.submit()"
+                    class="appearance-none bg-white text-gray-700 text-sm font-medium px-4 py-3 pr-8 rounded-xl outline-none cursor-pointer">
+                <option value="">📍 Semua</option>
+                <option value="Kota Malang" {{ request('wilayah') === 'Kota Malang' ? 'selected' : '' }}>
+                    Kota Malang
+                </option>
+                <option value="Kabupaten Malang" {{ request('wilayah') === 'Kabupaten Malang' ? 'selected' : '' }}>
+                    Kabupaten Malang
+                </option>
+            </select>
+            <div class="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
         </div>
 
+        {{-- Search Input --}}
+        <div class="relative flex-1">
+            <input type="text" name="search" placeholder="Cari barang yang kamu perlukan"
+                   value="{{ request('search') }}"
+                   class="w-full pl-6 pr-14 py-3 rounded-xl text-gray-800 text-sm outline-none placeholder:text-gray-400 font-medium shadow-inner">
+            <button type="submit" class="absolute right-2 top-1/2 -translate-y-1/2 bg-[#0D1B5E] p-2 rounded-lg text-white hover:bg-blue-900 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+        </div>
+
+    </form>
+</div>
         <div class="flex items-center gap-6 font-medium">
             @auth
                 <a href="{{ route('chat.index') }}" class="flex flex-col items-center gap-0.5 group text-white/80 hover:text-white transition-colors">
