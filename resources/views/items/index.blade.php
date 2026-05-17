@@ -4,7 +4,7 @@
 @section('content')
 
 {{-- Hero Banner --}}
-<div class="bg-gradient-to-r from-gray-100 to-gray-200 px-12 py-10 flex items-center justify-between">
+<div class="bg-gray-100 px-20 py-10 flex items-center justify-between">
     <div>
         <h1 class="text-3xl font-bold text-gray-700 leading-snug" style="font-family: Georgia, serif">
             Barangmu<br>
@@ -16,7 +16,9 @@
             Donasikan Barangmu →
         </a>
     </div>
-    <div class="text-8xl">📦</div>
+    <div class="gambar-dashboard">
+         <img src="{{ asset('images/ecopi-dashboard.png') }}" alt="Ilustrasi Donasi" class="w-72 mx-auto mb-6">
+    </div>
 </div>
 
 {{-- Filter Kategori --}}
