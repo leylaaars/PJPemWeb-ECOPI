@@ -83,7 +83,6 @@ public function mulai(User $user, Item $item)
             'sender_id'    => Auth::id(),
             'message_text' => $request->message_text,
             'is_read'      => false,
-            'timestamp'    => now(),
         ]);
 
         return back();

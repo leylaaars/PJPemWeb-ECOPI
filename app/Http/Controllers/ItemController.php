@@ -70,7 +70,7 @@ class ItemController extends Controller
     // Menampilkan detail satu barang
     public function show(Item $item)
     {
-        $item->load('images', 'user', 'location');
+        $item->load('images', 'user', 'location', 'reviews.user');
         return view('items.show', compact('item'));
     }
 
@@ -157,7 +157,7 @@ class ItemController extends Controller
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
                 $q->where('nama_barang', 'like', "%{$request->search}%")
-                  ->orWhere('kategori', 'like', "%{$request->search}%");
+                    ->orWhere('kategori', 'like', "%{$request->search}%");
             });
         }
 

@@ -103,7 +103,7 @@ class PengajuanDonasiController extends Controller
 
         if ($request->status_pengajuan === 'accepted') {
             // Ubah status barang jadi reserved
-            $pengajuanDonasi->item->update(['status_barang' => 'reserved']);
+            $pengajuanDonasi->item->update(['status_barang' => 'taken']);
 
             // Tolak semua pengajuan lain untuk barang yang sama
             PengajuanDonasi::where('item_id', $pengajuanDonasi->item_id)
@@ -114,7 +114,7 @@ class PengajuanDonasiController extends Controller
             // Buat chat antara pendonasi dan penerima
             Chat::create([
                 'item_id'       => $pengajuanDonasi->item_id,
-                'pengajuan_id'  => $pengajuanDonasi->pengajuan_id,
+                'pengajuan_id'  => $pengajuanDonasi->id, 
                 'sender_id'     => Auth::id(),                      // pendonasi
                 'receiver_id'   => $pengajuanDonasi->user_id,       // penerima
             ]);

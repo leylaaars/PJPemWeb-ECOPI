@@ -144,5 +144,34 @@
 
         </div>{{-- end Info Barang --}}
     </div>{{-- end grid --}}
+    {{-- Section Ulasan --}}
+    @if($item->reviews && $item->reviews->count() > 0)
+    <div class="mt-10">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">⭐ Ulasan Penerima</h2>
+        <div class="space-y-4">
+            @foreach($item->reviews as $review)
+            <div class="bg-white border rounded-xl p-4 shadow-sm">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center font-bold text-sm text-[#0D1B5E]">
+                        {{ strtoupper(substr($review->user->nama, 0, 2)) }}
+                    </div>
+                    <div>
+                        <p class="font-semibold text-sm">{{ $review->user->nama }}</p>
+                        <p class="text-xs text-gray-400">{{ $review->created_at->format('d M Y') }}</p>
+                    </div>
+                    <div class="ml-auto flex gap-0.5">
+                        @for($i = 1; $i <= 5; $i++)
+                            <span class="{{ $i <= $review->rating ? 'text-yellow-400' : 'text-gray-300' }} text-lg">★</span>
+                        @endfor
+                    </div>
+                </div>
+                @if($review->komentar)
+                <p class="text-sm text-gray-600 mt-1">{{ $review->komentar }}</p>
+                @endif
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
 </div>
 @endsection

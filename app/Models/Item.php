@@ -44,8 +44,20 @@ class Item extends Model
     {
         return $this->hasMany(PengajuanDonasi::class);
     }
-        public function chats()
+    public function chats()
     {
         return $this->hasMany(Chat::class);
+    }
+
+    public function reviews()
+    {
+        return $this->hasManyThrough(
+            \App\Models\Review::class,
+            \App\Models\PengajuanDonasi::class,
+            'item_id',
+            'pengajuan_donasi_id',
+            'id',
+            'id'
+        );
     }
 }
