@@ -46,7 +46,9 @@
             @endauth
         </div>
 
-        <div class="flex-1 max-w-2xl mx-8">
+{{-- Search Bar --}}
+@if(!Request::is('login') && !Request::is('register'))
+<div class="flex-1 max-w-2xl mx-8">
     <form action="{{ route('items.search') }}" method="GET" class="relative flex items-center gap-2">
         
         {{-- Dropdown Filter Lokasi --}}
@@ -79,9 +81,9 @@
                 </svg>
             </button>
         </div>
-
     </form>
 </div>
+@endif
         <div class="flex items-center gap-6 font-medium">
             @auth
                 <a href="{{ route('chat.index') }}" class="flex flex-col items-center gap-0.5 group text-white/80 hover:text-white transition-colors">
